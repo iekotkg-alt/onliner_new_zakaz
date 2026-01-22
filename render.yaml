@@ -1,0 +1,39 @@
+services:
+  - type: worker
+    name: onliner-tasks-bot
+    runtime: python
+    plan: starter
+    autoDeploy: true
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python onliner_tasks_bot.py"
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: POLL_SECONDS
+        value: "60"
+      - key: PAGE_LIMIT
+        value: "50"
+      - key: MAX_PAGES
+        value: "10"
+      - key: STATUSES
+        value: "active"
+      - key: REGIONS
+        value: ""
+      - key: SECTIONS
+        value: ""
+      - key: SEND_EXISTING
+        value: "0"
+      - key: REQUEST_TIMEOUT
+        value: "20"
+      - key: RETRY_COUNT
+        value: "3"
+      - key: RETRY_BACKOFF
+        value: "2"
+      - key: STATE_FILE
+        value: "/var/data/state.json"
+    disk:
+      name: state
+      mountPath: /var/data
+      sizeGB: 1
